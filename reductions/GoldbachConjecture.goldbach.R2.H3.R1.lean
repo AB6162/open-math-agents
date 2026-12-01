@@ -163,35 +163,48 @@ theorem main : H1 → H2 → OMA.R_GoldbachConjecture_goldbach_R2.H3 := by
     ring
   have hT1 : T1 = L1 * S1 - C1 := by
     dsimp only [T1, S1, C1]
-    rw [Finset.mul_sum]
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    by_cases hx : x ≤ n / 8 <;> simp [hx, hterm]
+    by_cases hx : x ≤ n / 8
+    · simp [hx]
+      dsimp only [term, b]
+      ring
+    · simp [hx]
   have hT2 : T2 = L2 * S2 - C2 := by
     dsimp only [T2, S2, C2]
-    rw [Finset.mul_sum]
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    by_cases hx : n / 8 < x ∧ x ≤ n / 4 <;> simp [hx]
-    · dsimp only [term, b]; ring
+    by_cases hx : n / 8 < x ∧ x ≤ n / 4
+    · simp [hx]
+      dsimp only [term, b]
+      ring
+    · simp [hx]
   have hT3 : T3 = L3 * S3 - C3 := by
     dsimp only [T3, S3, C3]
-    rw [Finset.mul_sum]
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    by_cases hx : n / 4 < x ∧ x ≤ n / 2 <;> simp [hx]
-    · dsimp only [term, b]; ring
+    by_cases hx : n / 4 < x ∧ x ≤ n / 2
+    · simp [hx]
+      dsimp only [term, b]
+      ring
+    · simp [hx]
   have hT4 : T4 = L4 * S4 - C4 := by
     dsimp only [T4, S4, C4]
-    rw [Finset.mul_sum]
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    by_cases hx : n / 2 < x <;> simp [hx]
-    · dsimp only [term, b]; ring
+    by_cases hx : n / 2 < x
+    · simp [hx]
+      dsimp only [term, b]
+      ring
+    · simp [hx]
   have hb1 := h1 n hn he
   have hb2 := h2 n hn he
   change T ≤ (1 : ℝ) / 2 * n
