@@ -15,14 +15,14 @@ T(n) = sum_{x<n} Lambda(x) Lambda(n-x).
 This reduction isolates three hypotheses:
 
 * H1: the explicit Hardy-Littlewood asymptotic
-  |T(n) - n * S(n)| <= n/100 for n > 10^8, where S(n) is the Goldbach
-  singular series truncated at the constant 2 C_2.  A power-saving form
-  of this asymptotic follows from GRH for Dirichlet L-functions together
+  |T(n) - n * S(n)| <= n/100 for n > 10^8, where S(n) uses the numerical
+  constant 1.3203236316 (slightly below 2 C_2).  A power-saving form of
+  this asymptotic follows from GRH for Dirichlet L-functions together
   with the Ratios Conjecture RC_D (Gou-Wang-Xu, arXiv:2611.18825,
   Theorem 1.1); both the explicit threshold and the explicit constant
   1/100 are quantitative strengthenings of that theorem.
 * H2: the elementary singular-series lower bound S(n) >= 1.32 for even n.
-  It follows from S(n) >= 2 C_2 = 1.3203236...
+  Every factor (p-1)/(p-2) is at least 1, and 1.3203236316 > 1.32.
 * H3: the finite check T(n) > 3n/10 for 50000 < n <= 10^8.
 
 Then T(n) >= 1.32 n - 0.01 n = 1.31 n > 0.3 n.
